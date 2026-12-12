@@ -2098,6 +2098,10 @@
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
     },
+    "2mass-j10302767-3124042/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
+    },
     "alpha-circini-dark-orbit-rv/mathur-2026-audit": {
       "at": "2026-12-12T04:23:34Z",
       "sha": "e8654d2"
@@ -2186,6 +2190,10 @@
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
     },
+    "elg-8-j113057/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
+    },
     "elg-9-j132144/dark-mass-confirmed-raw-parallax-numbers-corrected": {
       "at": "2026-12-11T23:59:37Z",
       "sha": "1b622a1"
@@ -2245,6 +2253,10 @@
     "gaia-dr4-16762089125252736/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "gaia-dr4-16762089125252736/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-201704622143041152/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
@@ -2325,6 +2337,10 @@
     "gaia-dr4-45715567475322496/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "gaia-dr4-45715567475322496/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-5266565932888683904/j2239-calcium": {
       "at": "2026-12-09T23:44:32Z",
@@ -2413,6 +2429,10 @@
     "gaia-dr4-class3-dark-companions/dr4-dark-companion-scorecard-4999856267763593088": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "gaia-dr4-class3-dark-companions/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-dark-1507664470155950464/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
@@ -2518,6 +2538,10 @@
       "at": "2026-12-11T18:43:44Z",
       "sha": "ecf589c"
     },
+    "gaia-dr4-hr-6266/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
+    },
     "gaia-dr4-hr-9107/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
@@ -2541,6 +2565,10 @@
     "gaia-dr4-mass-gap-bh-pair/dr4-dark-companion-scorecard-65932871892708480": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "gaia-dr4-mass-gap-bh-pair/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-mass-gap-bh-pair/orbits-not-robust-masses-assume-darkness": {
       "at": "2026-12-11T18:04:08Z",
@@ -2569,6 +2597,10 @@
     "gaia-dr4-ns-3761967700017684736/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
       "sha": "db380f5"
+    },
+    "gaia-dr4-ns-3761967700017684736/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-ns-5351571861206499840/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
@@ -2633,6 +2665,10 @@
     "gaia-dr4-pi-sculptoris/long-period-companion-not-shown-dark": {
       "at": "2026-12-11T20:35:13Z",
       "sha": "9d08a2e"
+    },
+    "gaia-dr4-pi-sculptoris/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "gaia-dr4-sb2-heartbeats/earlier-listing-hd-82126": {
       "at": "2026-12-11T19:15:07Z",
@@ -2718,6 +2754,10 @@
       "at": "2026-12-11T18:19:37Z",
       "sha": "9aa6134"
     },
+    "hd-241325/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
+    },
     "hd-40397-530d-rv-planet-candidate/correction-hd-40397-530d-rv-planet-candidate": {
       "at": "2026-12-12T04:08:38Z",
       "sha": "e35432a"
@@ -2761,6 +2801,10 @@
     "nss-tess-eclipses/ijspeert-2024-layer": {
       "at": "2026-12-11T07:20:41Z",
       "sha": "a76cc12"
+    },
+    "ogle-2017-blg-0074/mathur-2026-audit": {
+      "at": "2026-12-12T04:23:49Z",
+      "sha": "dbab891"
     },
     "ogle-2017-blg-0074/vista-kmtnet-ogle-2015-blg-0142": {
       "at": "2026-12-11T07:37:19Z",
