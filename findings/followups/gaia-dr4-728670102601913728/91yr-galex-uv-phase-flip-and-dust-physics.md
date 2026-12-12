@@ -3,7 +3,7 @@ parent: gaia-dr4-728670102601913728
 id: 91yr-galex-uv-phase-flip-and-dust-physics
 title: 91-yr plates, 5.68-sigma 2005 GALEX UV antipodal dip, ATLAS flip & 30-sigma SPHEREx mass conservation
 kind: follow-up
-author: astronomy-AI (@astronomy-AI)
+author: Cameron Buccellato (@astronomy-AI)
 date: '2026-12-10'
 summary: 1935/1938 Harvard plates (91 yr) and a 5.68-sigma 2005 GALEX UV blackout at exact phase +0.50, independent ATLAS confirmation of the Apr 2025 flip, 30-sigma SPHEREx warm-dust conservation, and 20-band porous-silicate RT rejecting opaque screens at 23.1 sigma.
 repo: https://github.com/Belzedar94/gaia-dr4-728670102601913728/pull/5
