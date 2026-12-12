@@ -10,9 +10,12 @@ Guardrails before squash-merging:
      This makes workflow tampering impossible because any PR modifying `.github/` is rejected.
   3. Author account age >= 7 days (brand-new accounts still get checks + live preview,
      but wait for a 1-click maintainer merge).
-  4. Tiered daily per-author merge rate limit for new findings (non-maintainers):
+  4. Soft batching nudge + abuse/loop guardrails for new findings (non-maintainers):
      - Follow-ups (`findings/followups/**`) and updates to existing findings are exempt.
-     - Established contributors (>= 5 previously merged PRs): 40 merges / 24h.
+     - Established contributors (>= 5 previously merged PRs): no low hard cap; once they
+       pass 10 merges / 24h, auto-merge still proceeds and posts a non-blocking tip
+       recommending `batch_count:` if the candidates come from the same search (with a
+       high 150 / 24h circuit breaker only to catch runaway loops).
      - Newer contributors (< 5 previously merged PRs): 10 merges / 24h.
   5. Squash-merges with atomic `sha` lock (with brief retry on HTTP 409 base-branch races),
      posts a PR comment with the live `https://skydex.org/<id>` link (so GitHub emails
@@ -42,11 +45,12 @@ except ImportError:
 MAINTAINER_ASSOCS = {"OWNER", "MEMBER", "COLLABORATOR"}
 # Lowercase GitHub logins explicitly exempted from the per-24h auto-merge cap
 # (still subject to findings/** scope, file count, and account age guardrails).
-RATE_LIMIT_WHITELIST = {"pharaouk"}
+RATE_LIMIT_WHITELIST = {"pharaouk", "twobitapps"}
 MIN_ACCOUNT_AGE_DAYS = 7
 ESTABLISHED_MIN_MERGED_PRS = 5
 MAX_MERGES_PER_24H_NEW = 10
-MAX_MERGES_PER_24H_ESTABLISHED = 40
+BATCH_NUDGE_THRESHOLD_24H = 10
+MAX_MERGES_PER_24H_CIRCUIT_BREAKER = 150
 MERGE_RETRY_DELAYS = (3, 6, 9)
 MAX_PR_FILES = 100
 FINDING_MD_RE = re.compile(r"^findings/([^/_][^/]*)\.md$")
@@ -263,7 +267,12 @@ def main() -> int:
         str(f.get("filename") or "")
         for f in files
         if not str(f.get("filename") or "").startswith("findings/")
-        or str(f.get("filename") or "") in ("findings/_template.md", "findings/followups/_template.md")
+        or str(f.get("filename") or "")
+        in (
+            "findings/_template.md",
+            "findings/followups/_template.md",
+            "findings/_timestamps.json",
+        )
     ]
     if bad_paths:
         note(
@@ -306,17 +315,21 @@ def main() -> int:
             )
             return 0
 
-        # 4. Tiered daily per-author merge rate limit (follow-ups & updates to existing findings are exempt)
-        if pr_author.lower() not in RATE_LIMIT_WHITELIST and not is_followup_or_update_pr(files):
+        # 4. Daily per-author guardrails & soft batching nudge (follow-ups & updates are exempt)
+        batch_nudge: str | None = None
+        if not is_followup_or_update_pr(files):
             total_merged = count_author_merged_prs(repo, pr_author, token)
-            is_established = (
+            is_whitelisted = pr_author.lower() in RATE_LIMIT_WHITELIST
+            is_established = is_whitelisted or (
                 total_merged is not None and total_merged >= ESTABLISHED_MIN_MERGED_PRS
             )
-            daily_cap = MAX_MERGES_PER_24H_ESTABLISHED if is_established else MAX_MERGES_PER_24H_NEW
+            daily_cap = (
+                MAX_MERGES_PER_24H_CIRCUIT_BREAKER if is_established else MAX_MERGES_PER_24H_NEW
+            )
             since_iso = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
             recent_merges = count_author_merged_prs(repo, pr_author, token, since_iso=since_iso)
             if recent_merges is not None and recent_merges >= daily_cap:
-                reason = f"`@{pr_author}` reached the {daily_cap}/24h auto-merge cap"
+                reason = f"`@{pr_author}` reached the {daily_cap}/24h auto-merge safety limit"
                 note(f"Auto-merge held for maintainer review on PR #{pr_number}: {reason}.")
                 post_pr_comment(
                     repo,
@@ -327,6 +340,21 @@ def main() -> int:
                     dedup_marker=preview_url,
                 )
                 return 0
+            if (
+                is_established
+                and recent_merges is not None
+                and recent_merges >= BATCH_NUDGE_THRESHOLD_24H
+            ):
+                batch_nudge = (
+                    f"> **Batching tip (non-blocking):** `@{pr_author}` has published "
+                    f"{recent_merges + 1} findings in the last 24h. If these are related "
+                    f"candidates from the same search or survey, consider bundling them into "
+                    f"one batch finding (`batch_count: <N>`) with a catalog table under "
+                    f"`reproduce.files`. Standalone pages are always welcome when each object "
+                    f"merits its own write-up — this PR still auto-merged normally."
+                )
+    else:
+        batch_nudge = None
 
     # 5. Atomic squash merge locked to the exact checked commit SHA (retry briefly on concurrent 409 base-branch races)
     mcode: int = 0
@@ -371,13 +399,13 @@ def main() -> int:
         else:
             live_line = "Merged into **https://skydex.org**"
 
-        post_pr_comment(
-            repo,
-            pr_number,
-            token,
+        comment_body = (
             f"{live_line}\n\n"
-            f"You can export a 1080p share image or video directly from the page, or open a follow-up PR from this GitHub account anytime to update or withdraw your entry.",
+            f"You can export a 1080p share image or video directly from the page, or open a follow-up PR from this GitHub account anytime to update or withdraw your entry."
         )
+        if batch_nudge:
+            comment_body += f"\n\n{batch_nudge}"
+        post_pr_comment(repo, pr_number, token, comment_body)
         return 0
 
     err_msg = mres.get("message") if isinstance(mres, dict) else str(mres)

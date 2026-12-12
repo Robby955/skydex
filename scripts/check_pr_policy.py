@@ -40,9 +40,9 @@ except ImportError:
 MAINTAINER_ASSOCS = {"OWNER", "MEMBER", "COLLABORATOR"}
 # Lowercase GitHub logins explicitly exempted from the open-PR rate limit
 # (still subject to ownership, deletion, findings/** scope, and payload guardrails).
-RATE_LIMIT_WHITELIST = {"pharaouk"}
+RATE_LIMIT_WHITELIST = {"pharaouk", "twobitapps"}
 ESTABLISHED_MIN_MERGED_PRS = 5
-ESTABLISHED_MAX_OPEN_PRS = 25
+ESTABLISHED_MAX_OPEN_PRS = 50
 HANDLE_RE = re.compile(r"@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)")
 MAX_PR_FILES = 100
 MAX_PR_TOTAL_BYTES = 5 * 1024 * 1024  # 5 MB total per PR for non-maintainers
