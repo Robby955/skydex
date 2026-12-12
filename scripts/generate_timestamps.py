@@ -17,6 +17,7 @@ import sys
 
 FINDING_RE = re.compile(r"^findings/([^/_][^/]*)\.md$")
 FOLLOWUP_RE = re.compile(r"^findings/followups/([^/_][^/]*)/([^/_][^/]*)\.md$")
+FOLLOWUP_IMG_EXT_RE = re.compile(r"\.(?:webp|png|jpe?g|svg|gif|avif)$", re.I)
 
 
 def to_utc_iso(raw_ts: str) -> str:
@@ -101,6 +102,7 @@ def main() -> int:
             if entry:
                 findings[slug] = entry
 
+    followup_assets: dict[str, list[str]] = {}
     followups_dir = os.path.join(findings_dir, "followups")
     if os.path.isdir(followups_dir):
         for parent in sorted(os.listdir(followups_dir)):
@@ -112,17 +114,29 @@ def main() -> int:
             for fn in sorted(os.listdir(pdir)):
                 if not fn.endswith(".md") or fn.startswith("_"):
                     continue
-                key = f"{parent}/{fn[:-3]}"
+                slug = fn[:-3]
+                key = f"{parent}/{slug}"
                 if key not in followups:
                     entry = first_commit_following_renames(
                         repo_root, f"findings/followups/{parent}/{fn}"
                     )
                     if entry:
                         followups[key] = entry
+                asset_dir = os.path.join(pdir, "assets", slug)
+                if os.path.isdir(asset_dir):
+                    imgs = sorted(
+                        f"findings/followups/{parent}/assets/{slug}/{af}"
+                        for af in os.listdir(asset_dir)
+                        if FOLLOWUP_IMG_EXT_RE.search(af)
+                        and os.path.isfile(os.path.join(asset_dir, af))
+                    )
+                    if imgs:
+                        followup_assets[key] = imgs
 
     payload = {
         "findings": dict(sorted(findings.items())),
         "followups": dict(sorted(followups.items())),
+        "followupAssets": dict(sorted(followup_assets.items())),
     }
 
     out_path = os.path.join(repo_root, "findings", "_timestamps.json")

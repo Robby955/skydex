@@ -2942,5 +2942,107 @@
       "at": "2026-12-10T11:45:08Z",
       "sha": "fd4a042"
     }
+  },
+  "followupAssets": {
+    "2010-lu108-dark-comet-candidate/joint-refit-and-coma-limits": [
+      "findings/followups/2010-lu108-dark-comet-candidate/assets/joint-refit-and-coma-limits/lu108_wise_20100616.webp",
+      "findings/followups/2010-lu108-dark-comet-candidate/assets/joint-refit-and-coma-limits/lu108_ztf_20200702.webp",
+      "findings/followups/2010-lu108-dark-comet-candidate/assets/joint-refit-and-coma-limits/lu108_ztf_20200704.webp"
+    ],
+    "2017-ht119/resonance-and-archive-search": [
+      "findings/followups/2017-ht119/assets/resonance-and-archive-search/resonance_archive.png"
+    ],
+    "2022-tw58/archival-precovery-sdss-ps1": [
+      "findings/followups/2022-tw58/assets/archival-precovery-sdss-ps1/precovery.png"
+    ],
+    "asassn-21js-blue-photometry/century-plates": [
+      "findings/followups/asassn-21js-blue-photometry/assets/century-plates/century_lightcurve.png"
+    ],
+    "bovi-tic-69912980/ztf-blend-test": [
+      "findings/followups/bovi-tic-69912980/assets/ztf-blend-test/blend.png"
+    ],
+    "cep-ob3b-yso-j22572702/dss-plates": [
+      "findings/followups/cep-ob3b-yso-j22572702/assets/dss-plates/plates_lightcurve.png"
+    ],
+    "cep-ob3b-yso-j22572702/ztf-2026-january": [
+      "findings/followups/cep-ob3b-yso-j22572702/assets/ztf-2026-january/lightcurve.png"
+    ],
+    "decam-etno-psdn01/archive-precovery-audit": [
+      "findings/followups/decam-etno-psdn01/assets/archive-precovery-audit/fig_psdn01_precovery.png"
+    ],
+    "els25a/els25a-independent-check": [
+      "findings/followups/els25a/assets/els25a-independent-check/phi_400kyr.webp"
+    ],
+    "els25a/ephemeris-and-zero-des-audit": [
+      "findings/followups/els25a/assets/ephemeris-and-zero-des-audit/els25a_ephemeris_audit.svg"
+    ],
+    "els25a/vst-omegacam-2017": [
+      "findings/followups/els25a/assets/vst-omegacam-2017/vst_detection.png"
+    ],
+    "gaia-dr4-4072589080760933376/dasch-plates": [
+      "findings/followups/gaia-dr4-4072589080760933376/assets/dasch-plates/dasch_eclipses.png"
+    ],
+    "gaia-dr4-4404112795931977984/century-plates": [
+      "findings/followups/gaia-dr4-4404112795931977984/assets/century-plates/century_lightcurve.png"
+    ],
+    "gaia-dr4-5266565932888683904/j2239-calcium": [
+      "findings/followups/gaia-dr4-5266565932888683904/assets/j2239-calcium/ca_lines.png"
+    ],
+    "gaia-dr4-6847340813826419200/archival-plates": [
+      "findings/followups/gaia-dr4-6847340813826419200/assets/archival-plates/dss_plates_lightcurve.png"
+    ],
+    "gaia-dr4-6847340813826419200/lightcurve-extension-2026": [
+      "findings/followups/gaia-dr4-6847340813826419200/assets/lightcurve-extension-2026/asassn_g_2017_2026.png"
+    ],
+    "gaia-dr4-disk-collapse-4153472/poss-plates": [
+      "findings/followups/gaia-dr4-disk-collapse-4153472/assets/poss-plates/poss_plates.png"
+    ],
+    "gaia-troi-00948-eclipse-source/ztf-dr24-eclipses": [
+      "findings/followups/gaia-troi-00948-eclipse-source/assets/ztf-dr24-eclipses/eclipses.png"
+    ],
+    "gaia24bux-early-rise/dss-plates": [
+      "findings/followups/gaia24bux-early-rise/assets/dss-plates/dss_plates.png"
+    ],
+    "gct0098/decam-precovery-2014-2019": [
+      "findings/followups/gct0098/assets/decam-precovery-2014-2019/gct0098_precovery.png"
+    ],
+    "roman-1020-kbo-candidates/binary-candidate": [
+      "findings/followups/roman-1020-kbo-candidates/assets/binary-candidate/sh-r1020-007_stack.webp"
+    ],
+    "roman-1083-tnos-mpc-2026-12-10/second-batch": [
+      "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR312_pixcheck.webp",
+      "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR327_pixcheck.webp",
+      "findings/followups/roman-1083-tnos-mpc-2026-12-10/assets/second-batch/PBR603_pixcheck.webp"
+    ],
+    "roman-cosmos-distant-object-ct1/companion-limit": [
+      "findings/followups/roman-cosmos-distant-object-ct1/assets/companion-limit/ct1_companion_stacks.webp"
+    ],
+    "roman-j035439-492257-transient/prism-null-and-classification": [
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/cls_chi2_vs_z.webp",
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/cls_fit.webp",
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_2d.webp",
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_controls.webp",
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_linesearch.webp",
+      "findings/followups/roman-j035439-492257-transient/assets/prism-null-and-classification/spec_prism_spectrum.webp"
+    ],
+    "tic-369602295-eclipses/dasch-plates": [
+      "findings/followups/tic-369602295-eclipses/assets/dasch-plates/dasch_eclipse_search.png"
+    ],
+    "tyc-1477-344-1/archival-rv-check": [
+      "findings/followups/tyc-1477-344-1/assets/archival-rv-check/tyc1477_rv_epochs.png"
+    ],
+    "tyc-3134-244-1/dark-2msun-companion-confirmed-kepler-spot-signal": [
+      "findings/followups/tyc-3134-244-1/assets/dark-2msun-companion-confirmed-kepler-spot-signal/kepler_4p86d.webp"
+    ],
+    "vultur-tess-candidates/second-transit-search": [
+      "findings/followups/vultur-tess-candidates/assets/second-transit-search/ev_438342844.png",
+      "findings/followups/vultur-tess-candidates/assets/second-transit-search/ev_447447071.png"
+    ],
+    "vultur-tess-candidates/tic-438357439-ground-eclipses": [
+      "findings/followups/vultur-tess-candidates/assets/tic-438357439-ground-eclipses/ground-eclipses.png"
+    ],
+    "wise-warm-dust-sun-like-stars/archival-plates": [
+      "findings/followups/wise-warm-dust-sun-like-stars/assets/archival-plates/plates_lightcurves.png"
+    ]
   }
 }
