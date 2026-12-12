@@ -1036,6 +1036,10 @@
       "at": "2026-12-11T03:53:31Z",
       "sha": "f10e18e"
     },
+    "hg-7-155-no-close-stellar-companion": {
+      "at": "2026-12-12T01:03:31Z",
+      "sha": "3b52369"
+    },
     "hip-64443-b": {
       "at": "2026-12-11T06:31:22Z",
       "sha": "588ecb9"
@@ -1283,6 +1287,10 @@
     "roman-1083-13-ultrafaint-tnos": {
       "at": "2026-12-11T13:29:50Z",
       "sha": "2fb47fe"
+    },
+    "roman-1083-22-faint-kbo-candidates-pixel-stack": {
+      "at": "2026-12-12T01:03:39Z",
+      "sha": "80d9dcc"
     },
     "roman-1083-deep-stack-tno-candidates": {
       "at": "2026-12-11T19:22:04Z",
@@ -1535,6 +1543,10 @@
     "tess-ztf-p9c0002": {
       "at": "2026-12-10T22:44:34Z",
       "sha": "caa4985"
+    },
+    "three-gaia-white-dwarf-dipper-lookalikes-are-eclipsing-binaries": {
+      "at": "2026-12-12T01:03:35Z",
+      "sha": "efb9085"
     },
     "tic-103943494-eclipsing-companion": {
       "at": "2026-12-12T00:19:07Z",
