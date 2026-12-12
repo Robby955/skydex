@@ -1216,6 +1216,10 @@
       "at": "2026-12-11T02:13:20Z",
       "sha": "48bc06c"
     },
+    "neptune-decam-moon-recovery": {
+      "at": "2026-12-12T02:39:01Z",
+      "sha": "a399807"
+    },
     "nss-tess-eclipses": {
       "at": "2026-12-11T02:51:17Z",
       "sha": "d6828bd"
